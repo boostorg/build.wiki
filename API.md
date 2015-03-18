@@ -119,3 +119,90 @@ and the response is:
 }
 ```
 
+Events
+======
+
+Events are used to update on progress of long-running operations, such as build. Often, events form a tree, for example there might be event for start of building targets, event for building a particular target as child of that, and event for a command output as child of that. 
+
+The events that are critical for IDE are related to actually executing commands, and these are as follows:
+```
+
+{
+    "type":"event",
+    "event":"build-action-started"
+    "token":140314137095992,
+    "commands":["\"/usr/bin/g++\" -O0 -fno-inline -Wall -g -fPIC -c -o \"bin/gcc/debug/64.o\" \"64.cpp\""],
+    "sources":["./64.cpp"],
+    "targets":["bin/gcc/debug/64.o"],
+    "action-name":"gcc.compile.c++"
+    "properties":{
+        "variant":"debug"
+    }
+}
+{
+    "type":"event",
+    "event":"build-action-output",
+    # Token of 'build-action-started' event to which this output belongs
+    "parent":140314137095992,
+    "stream":0,
+    "output":"64.cpp:10:36: error: size of array âtestâ is negative",
+    # Build system opinion whether this output is an error.
+    "output-kind":"error"
+}
+{
+    "type":"event",
+    "event":"build-action-finished"
+    "token":140314137095992,
+    "exit-status":1
+}
+```
+
+The 'build-finished' event reports that entire build has completed:
+```
+{
+    "type":"event",
+    "event":"build-finished",
+    "success":"true"
+}
+```
+
+The message events provide additional information, and are fairly open-ended. Some examples follow:
+``` 
+{
+    "type":"event",
+    "event":"message",
+    "token":"e0",
+    "message":"Generating targets",
+    # Indicates that this message is a name of major phase of build process. UI
+    # might use larger font or font weight to display it.
+    "kind":"phase"
+}
+{
+    "token":"e1",
+    "type":"event",
+    "event":"message",
+    "message":"Generating metatarget 'app'",
+    # Generic informational message, not requiring particular presentation. 
+    "kind":"information"
+}
+{
+    "token":"e3",
+    "type":"event",
+    "event":"message",
+    "message":"Checking for 64-bit",
+    # Start of configuration check. UI might want to separately show results
+    # of configuration checks.
+    "kind":"configuration-check"
+}
+{
+    "type":"event",
+    "event":"message",
+    "token":"e6",
+    # Result of configuration check started earlier
+    "kind":"configuration-check-result"
+    # Token of earlier message.    
+    "parent":"e3",
+    # The result of configuration check
+    "message":"no"
+}
+```
