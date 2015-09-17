@@ -7,5 +7,6 @@
 
 ## Developer Resources 
 
+* [Testing](/boostorg/build/wiki/Testing)
 * [Python Port](/boostorg/build/wiki/Python)
 
