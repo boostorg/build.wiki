@@ -12,7 +12,7 @@ On Windows, run:
 
 you can alter toolchain version to your system, but it has to be explicitly specified.
 
-If you with to test Python port of Boost.Build, add --python to the above command lines.
+If you with to test Python port of Boost.Build, add `--python` to the above command lines.
 
 # Creating tests
 
