@@ -5,6 +5,10 @@
 * [Overview](http://boost.org/build)
 * [Tutorial](http://boost.org/build/tutorial.html)
 
+## Platform Notes
+
+* [Windows](/boostorg/build/wiki/Windows)
+
 ## Developer Resources 
 
 * [Testing](/boostorg/build/wiki/Testing)
