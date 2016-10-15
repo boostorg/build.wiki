@@ -4,4 +4,4 @@ This is the third redesign of the Boost Build system. The hope is to advance the
 
 ## Design Notes
 
-* [General Architecture](./B3-General-Architecture.md)
+* [General Architecture](../B3/B3-General-Architecture.md)
