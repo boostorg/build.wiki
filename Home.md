@@ -2,8 +2,8 @@
 
 ## Resources
 
-* [Overview](http://boost.org/build)
-* [Tutorial](http://boost.org/build/tutorial.html)
+* [Overview](https://boostorg.github.io/build)
+* [Tutorial](https://boostorg.github.io/build/tutorial.html)
 
 ## Platform Notes
 
